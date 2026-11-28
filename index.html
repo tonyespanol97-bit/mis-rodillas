@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Мои колени</title>
+<meta name="theme-color" content="#2F6F6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Мои колени">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#FBF7F0; --card:#FFFFFF; --line:#EADFCC; --text:#263534; --muted:#64716F;
+  --teal:#2F6F6B; --teal-d:#1F4E4B; --teal-soft:#E4F1EE; --on-teal:#FFFFFF;
+  --ok:#3F7A3D; --ok-bg:#E3F1E1; --mid:#8A6A12; --mid-bg:#FBF0D2; --hot:#9A5A1E; --hot-bg:#FBE6D0;
+  --ill:#F4ECDF; --nav:#FFFFFF; --shadow:0 2px 10px rgba(60,50,30,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#121A1A; --card:#1C2727; --line:#2C3B3A; --text:#EDF2F0; --muted:#A3B2AF;
+  --teal:#5DB3AB; --teal-d:#8FD1CA; --teal-soft:#213634; --on-teal:#0E1717;
+  --ok:#8FCB8C; --ok-bg:#1E3220; --mid:#E6C76A; --mid-bg:#3A3219; --hot:#F0B98A; --hot-bg:#3B2B1C;
+  --ill:#F4ECDF; --nav:#182121; --shadow:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.45;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+#app{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.15;margin:4px 0 6px;color:var(--teal-d)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.2;margin:22px 0 10px;color:var(--teal-d)}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:15px}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card.teal{background:var(--teal-soft);border-color:transparent}
+.card.ok{background:var(--ok-bg);border-color:transparent}
+.card.mid{background:var(--mid-bg);border-color:transparent}
+.card.hot{background:var(--hot-bg);border-color:transparent}
+.card.ok h3{color:var(--ok)} .card.mid h3{color:var(--mid)} .card.hot h3{color:var(--hot)}
+ul.clean{margin:0;padding-left:20px} ul.clean li{margin-bottom:5px}
+ul.check{list-style:none;margin:0;padding:0} ul.check li{position:relative;padding-left:28px;margin-bottom:7px}
+ul.check li::before{content:"✓";position:absolute;left:2px;top:0;font-weight:800;color:var(--ok)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;background:var(--teal);color:var(--on-teal);
+  font-weight:700;font-size:18px;padding:12px 16px;margin:0 0 10px;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--teal-d);border:2px solid var(--teal)}
+.btn.soft{background:var(--teal-soft);color:var(--teal-d)}
+.btn.sm{min-height:46px;font-size:16px}
+.btn:active{transform:scale(.985)}
+.row{display:flex;gap:10px} .row>*{flex:1}
+
+/* шапка-прогресс */
+.hero{display:flex;gap:16px;align-items:center}
+.ring{flex:0 0 92px;width:92px;height:92px;position:relative}
+.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:24px;line-height:1;color:var(--teal-d)}
+.ring .n small{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
+
+/* список упражнений */
+.ex{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 10px 8px 8px;margin-bottom:10px;box-shadow:var(--shadow)}
+.ex .thumb{flex:0 0 76px;height:58px;border-radius:12px;background:var(--ill);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ex .thumb svg{width:74px;height:54px} .ex .thumb svg text{display:none}
+.ex .t{flex:1;min-width:0;text-align:left;padding:4px 0}
+.ex .t b{display:block;font-size:17px;line-height:1.2}
+.ex .t span{font-size:15px;color:var(--muted)}
+.ex .chk{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;color:transparent}
+.ex.done .chk{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.ex.done .t b{color:var(--muted)}
+
+/* шкала боли */
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:8px 0 4px}
+.scale button{min-height:46px;border-radius:9px;font-weight:800;font-size:16px;color:#fff;opacity:.5}
+.scale button.g{background:#5FA35D}.scale button.y{background:#D2A93A}.scale button.r{background:#D98A4E}
+.scale button.on{opacity:1;outline:3px solid var(--text);outline-offset:1px}
+.scale.none button{opacity:.9}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:var(--on-teal);font-weight:700}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:var(--on-teal);font-weight:700}
+.checkin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:60px}
+.checkin .ico{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:22px}
+.checkin .go{margin-left:auto;font-weight:700;color:var(--teal)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:54px}
+textarea{min-height:92px;resize:vertical}
+label.lbl{display:block;font-weight:700;margin:14px 0 2px}
+
+/* страница упражнения */
+.back{display:inline-flex;align-items:center;gap:6px;min-height:46px;font-weight:700;color:var(--teal);font-size:17px;padding-right:12px}
+.ill{background:var(--ill);border-radius:18px;padding:8px 10px;margin:8px 0 12px}
+.ill svg{width:100%;height:auto;display:block;max-height:230px;font-family:inherit}
+.ill .cap{font-size:14px;font-weight:700;color:#2F6F6B;padding:0 4px 2px}
+ol.steps{list-style:none;counter-reset:s;margin:0 0 6px;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-d);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.dose{background:var(--teal);color:var(--on-teal);border-radius:18px;padding:12px 16px;margin-bottom:12px}
+.dose .v{font-size:27px;font-weight:800;line-height:1.15}
+.dose .l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;opacity:.85}
+.warn{background:var(--hot-bg);border-left:5px solid #E0A25F;border-radius:6px 16px 16px 6px;padding:12px 14px;margin-bottom:12px}
+.timer{text-align:center}
+.timer .big{font-size:56px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--teal-d);margin:4px 0}
+.timer .what{font-weight:700;min-height:24px}
+.dots{display:flex;justify-content:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--teal);display:block}
+.dots i.on{background:var(--teal)}
+
+/* дневник */
+.chart{width:100%;height:auto;display:block}
+.day{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .d{flex:0 0 62px;font-weight:700}
+.day .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.day .bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.day .bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.pill{display:inline-block;min-width:34px;text-align:center;padding:3px 7px;border-radius:10px;font-size:14px;font-weight:800;color:#fff}
+.pill.g{background:#5FA35D}.pill.y{background:#C79C2C}.pill.r{background:#D98A4E}.pill.n{background:transparent;color:var(--muted);font-weight:400}
+
+/* дыхание */
+.breath{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.orb{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FD1CA,#2F6F6B);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:26px;font-weight:800;transform:scale(.62);transition:transform 4s ease-in-out;margin:26px 0;box-shadow:0 0 0 18px rgba(93,179,171,.16)}
+.orb.in{transform:scale(1);transition-duration:4s}
+.orb.out{transform:scale(.62);transition-duration:6s}
+
+/* нижнее меню */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{max-width:520px;margin:0 auto;display:flex}
+nav button{flex:1;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--muted);font-weight:600}
+nav button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--teal)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--text);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center;font-weight:600;z-index:9;max-width:488px;margin:0 auto}
+.link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:6px 0}
+.link:last-child{border-bottom:0}.link::after{content:"›";font-size:24px;color:var(--muted);margin-left:10px}
+pre.msg{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;margin:0}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.feel button{min-height:76px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:17px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.feel button span{font-size:26px;line-height:1}
+.feel button.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-d)}
+.moods{display:flex;gap:6px;margin:10px 0}
+.moods button{flex:1;min-width:0;min-height:74px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0}
+.moods button span{font-size:27px;line-height:1}
+.moods button.on{background:var(--teal-soft);border-color:var(--teal);font-weight:700}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:9px;padding:2px 8px;margin-top:4px}
+.badge.talk{background:var(--mid-bg);color:var(--mid)} .badge.up{background:var(--ok-bg);color:var(--ok)}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ach div{border-radius:14px;padding:10px 10px;background:var(--teal-soft);font-size:14px;line-height:1.25}
+.ach div b{display:block;font-size:15px} .ach div span{font-size:22px}
+.ach div.no{background:transparent;border:1.5px dashed var(--line);color:var(--muted)} .ach div.no span{filter:grayscale(1);opacity:.5}
+.wk{padding:9px 0;border-bottom:1px solid var(--line)} .wk:last-child{border-bottom:0}
+.soon{font-weight:400;color:var(--muted);margin-left:auto;padding-left:8px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.orb{transition-duration:.01s !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"><div class="in">
+  <button data-go="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Сегодня</button>
+  <button data-go="diary"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Дневник</button>
+  <button data-go="calm"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4 4 7.5 4c2 0 3.5 1 4.5 2.5C13 5 14.500 4 16.500 4 20 4 22.500 7.500 21 11.500c-2 5-9 9.500-9 9.500z"/></svg>Спокойно</button>
+  <button data-go="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Ещё</button>
+</div></nav>
+
+<script>
+"use strict";
+/* ============================================================
+   «Мои колени» — личный помощник по домашнему комплексу.
+   Всё хранится только в этом телефоне (localStorage). Сети нет:
+   страница ничего никуда не отправляет. Наружу уходит только то,
+   что хозяйка сама отправит в Telegram кнопкой «Написать Антону».
+   Собрано build/build.py из build/template.html — править шаблон.
+   ============================================================ */
+const APP_VER = "0.1 · 28.11";
+const SVG = {"scale": "<svg viewBox=\"0 0 330 120\"><g><rect x=\"6.0\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#7FB77E\"/><text x=\"19.5\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">0<\/text><rect x=\"35.1\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#7FB77E\"/><text x=\"48.6\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">1<\/text><rect x=\"64.2\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#7FB77E\"/><text x=\"77.7\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">2<\/text><rect x=\"93.3\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#7FB77E\"/><text x=\"106.8\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">3<\/text><rect x=\"122.4\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#E8C15A\"/><text x=\"135.9\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">4<\/text><rect x=\"151.5\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#E8C15A\"/><text x=\"165.0\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">5<\/text><rect x=\"180.5\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#D9776A\"/><text x=\"194.1\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">6<\/text><rect x=\"209.6\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#D9776A\"/><text x=\"223.2\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">7<\/text><rect x=\"238.7\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#D9776A\"/><text x=\"252.3\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">8<\/text><rect x=\"267.8\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#D9776A\"/><text x=\"281.4\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">9<\/text><rect x=\"296.9\" y=\"18\" width=\"27.1\" height=\"36\" rx=\"7\" fill=\"#D9776A\"/><text x=\"310.5\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">10<\/text><text x=\"5\" y=\"11\" font-size=\"10\" fill=\"#7A6A58\">нет боли<\/text><text x=\"325\" y=\"11\" text-anchor=\"end\" font-size=\"10\" fill=\"#7A6A58\">очень сильная<\/text><rect x=\"5\" y=\"72\" width=\"102\" height=\"44\" rx=\"10\" fill=\"#E3F1E1\"/><rect x=\"113\" y=\"72\" width=\"58\" height=\"44\" rx=\"10\" fill=\"#FBF0D2\"/><rect x=\"177\" y=\"72\" width=\"148\" height=\"44\" rx=\"10\" fill=\"#F8E1DA\"/><text x=\"56\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#3F7A3D\">0–3 · можно<\/text><text x=\"56\" y=\"107\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#3F7A3D\">продолжай<\/text><text x=\"142\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#8A6A12\">4–5<\/text><text x=\"142\" y=\"107\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#8A6A12\">легче<\/text><text x=\"251\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A54B39\">6 и выше · стоп<\/text><text x=\"251\" y=\"107\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#A54B39\">прекрати упражнение<\/text><\/g><\/svg>", "bike": "<svg viewBox=\"0 0 320 180\"><line x1=\"70\" y1=\"168\" x2=\"260\" y2=\"168\" stroke=\"#DCCDB4\" stroke-width=\"3\" stroke-linecap=\"round\"/><polyline points=\"108.0,163.0 228.0,163.0\" fill=\"none\" stroke=\"#8E9C9B\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"143.0,94.0 152.0,163.0\" fill=\"none\" stroke=\"#8E9C9B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"214.0,163.0 195.0,80.0\" fill=\"none\" stroke=\"#8E9C9B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"188.0,76.0 203.0,79.0\" fill=\"none\" stroke=\"#5E6B6A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"212\" cy=\"138\" r=\"19\" fill=\"#E3ECEA\" stroke=\"#8E9C9B\" stroke-width=\"4\"/><rect x=\"126\" y=\"85\" width=\"32\" height=\"9\" rx=\"4.5\" fill=\"#5E6B6A\"/><polyline points=\"141.0,80.0 178.8,93.1 153.0,121.0 165.0,121.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"141.0,80.0 153.1,31.5\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"159.4\" cy=\"6.3\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"156.7\" cy=\"16.9\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"141.0,80.0 166.3,111.0 167.0,149.0 179.0,150.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"151.4,38.3 169.2,58.6 188.4,73.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"153.0,121.0 167.0,149.0\" fill=\"none\" stroke=\"#4B5756\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"160\" cy=\"135\" r=\"4\" fill=\"#4B5756\"/><\/svg>", "iso": "<svg viewBox=\"0 0 320 180\"><line x1=\"40\" y1=\"166\" x2=\"280\" y2=\"166\" stroke=\"#DCCDB4\" stroke-width=\"3\" stroke-linecap=\"round\"/><polyline points=\"90.0,40.0 90.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"90.0,104.0 148.0,104.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"148.0,104.0 148.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"167.3,124.9 148.0,150.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"112.0,96.0 143.6,120.5 150.0,158.0 162.0,158.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"112.0,96.0 112.0,46.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"112.0\" cy=\"20.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"112.0\" cy=\"31.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"112.0,96.0 152.0,96.0 169.8,129.6 181.7,131.6\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"167.3\" cy=\"124.9\" r=\"6.5\" fill=\"#E07A5F\"/><polyline points=\"112.0,53.0 120.0,78.8 140.0,92.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M186.0,118.0 Q198.0,117.0 212.0,117.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"214.0,117.0 204.1,121.3 204.1,112.7\" fill=\"#E07A5F\"/><text x=\"262\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">давим вперёд,<\/text><text x=\"262\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">нога не двигается<\/text><\/svg>", "bridge": "<svg viewBox=\"20 62 300 108\"><rect x=\"20\" y=\"154\" width=\"280\" height=\"9\" rx=\"4.5\" fill=\"#E8D9C0\"/><polyline points=\"152.0,140.0 102.0,140.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><circle cx=\"87.0\" cy=\"140.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"0.18\"/><polyline points=\"152.0,140.0 181.2,112.6 204.0,143.0 216.0,143.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><polyline points=\"152.0,108.0 192.0,106.9 204.0,143.0 216.0,143.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"152.0,108.0 107.0,129.8\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"84.9\" cy=\"143.5\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"94.3\" cy=\"137.7\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"152.0,108.0 192.0,108.7 206.0,144.0 218.0,144.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"113.3,126.8 126.1,150.5 150.0,148.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"184.2,97.5 183.8,119.5\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M152.0,151.0 Q150.0,138.0 152.0,124.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"152.3,122.0 155.2,132.4 146.6,131.2\" fill=\"#E07A5F\"/><text x=\"150\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">таз вверх · 2 с<\/text><text x=\"262\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#E07A5F\">резинка<\/text><text x=\"262\" y=\"113\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#E07A5F\">над коленями<\/text><\/svg>", "clam": "<svg viewBox=\"20 72 300 100\"><polygon points=\"22,170 300,170 282,132 40,132\" fill=\"#E8D9C0\"/><polyline points=\"178.0,128.0 203.8,158.5 232.0,133.0 242.4,139.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"135.0,128.0 108.4,132.8 84.5,132.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"178.0,128.0 128.0,128.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"102.0\" cy=\"128.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"113.0\" cy=\"128.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"178.0,128.0 206.5,99.9 231.0,129.0 242.3,133.1\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"135.0,128.0 161.8,131.1 150.0,152.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"193.5,146.3 195.1,111.2\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M205.8,146.5 Q195.8,129.2 207.5,111.9\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"208.6,110.3 206.7,120.9 199.5,116.1\" fill=\"#E07A5F\"/><text x=\"272\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">колено<\/text><text x=\"272\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">раскрываем,<\/text><text x=\"272\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">стопы вместе<\/text><text x=\"105\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#2F6F6B\">лёжа на здоровом боку<\/text><\/svg>", "slr": "<svg viewBox=\"20 58 300 108\"><rect x=\"20\" y=\"154\" width=\"280\" height=\"9\" rx=\"4.5\" fill=\"#E8D9C0\"/><polyline points=\"150.0,140.0 100.0,140.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><circle cx=\"85.0\" cy=\"140.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"0.18\"/><polyline points=\"150.0,140.0 189.7,135.2 227.4,140.0 229.5,128.2\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><polyline points=\"150.0,140.0 182.5,116.7 210.0,143.0 222.0,143.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"150.0,140.0 100.0,140.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"74.0\" cy=\"140.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"85.0\" cy=\"140.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"150.0,140.0 184.3,119.4 220.7,108.5 217.4,97.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"215.6\" cy=\"110.0\" r=\"6.5\" fill=\"#E07A5F\"/><polyline points=\"107.0,140.0 126.5,158.7 148.0,148.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M240.0,130.0 Q252.0,116.0 244.0,98.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"243.2,96.2 251.2,103.5 243.3,107.0\" fill=\"#E07A5F\"/><text x=\"262\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">до высоты колена<\/text><text x=\"262\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">другой ноги · 2 с<\/text><\/svg>", "abd": "<svg viewBox=\"0 0 320 185\"><line x1=\"30\" y1=\"172\" x2=\"290\" y2=\"172\" stroke=\"#DCCDB4\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"30\" y=\"66\" width=\"86\" height=\"9\" rx=\"3\" fill=\"#C8AE8C\"/><polyline points=\"40.0,75.0 40.0,172.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"106.0,75.0 106.0,172.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"160.0,92.0 160.0,42.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><circle cx=\"160.0\" cy=\"27.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"0.18\"/><polyline points=\"167.0,92.0 176.3,130.9 168.0,168.0 177.0,168.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><polyline points=\"207.9,151.5 153.0,160.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"160.0,92.0 160.0,42.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"160.0\" cy=\"16.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"160.0\" cy=\"27.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"153.0,92.0 143.7,130.9 152.0,168.0 143.0,168.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"167.0,92.0 192.9,122.5 210.3,156.3 218.1,151.8\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"207.9\" cy=\"151.5\" r=\"6.5\" fill=\"#E07A5F\"/><polyline points=\"149.0,51.0 134.7,73.9 112.0,66.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"171.0,51.0 183.5,74.9 172.0,96.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M173.3,151.7 Q189.6,154.0 197.0,144.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"198.2,142.4 195.8,152.9 188.8,147.8\" fill=\"#E07A5F\"/><text x=\"262\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">прямую ногу —<\/text><text x=\"262\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">в сторону,<\/text><text x=\"262\" y=\"128\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">корпус ровный<\/text><\/svg>", "glide": "<svg viewBox=\"0 8 320 196\"><line x1=\"10\" y1=\"166\" x2=\"310\" y2=\"166\" stroke=\"#DCCDB4\" stroke-width=\"3\" stroke-linecap=\"round\"/><polyline points=\"30.0,40.0 30.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"30.0,104.0 84.0,104.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"84.0,104.0 84.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"50.0,96.0 79.6,122.9 88.0,160.0 100.0,160.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"50.0,96.0 50.0,46.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"37.0\" cy=\"23.5\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"42.5\" cy=\"33.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"50.0,96.0 89.3,88.4 127.2,90.6 128.0,78.6\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"50.0,53.0 52.6,79.9 72.0,94.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"50.5,21.5 67.7,-3.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" stroke-dasharray=\"3 5\"/><polyline points=\"195.0,40.0 195.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"195.0,104.0 249.0,104.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"249.0,104.0 249.0,166.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"215.0,96.0 244.6,122.9 253.0,160.0 265.0,160.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"215.0,96.0 215.0,46.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"228.0\" cy=\"23.5\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"222.5\" cy=\"33.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"215.0,96.0 247.0,120.1 249.0,158.0 261.0,158.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"215.0,53.0 217.6,79.9 237.0,94.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"229.5,45.1 244.5,71.1\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1\" stroke-dasharray=\"3 5\"/><path d=\"M136.0,60.0 Q158.0,50.0 180.0,60.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"181.8,60.8 171.0,60.7 174.6,52.8\" fill=\"#E07A5F\"/><path d=\"M180.0,74.0 Q158.0,84.0 136.0,74.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"134.2,73.2 145.0,73.3 141.4,81.2\" fill=\"#E07A5F\"/><text x=\"75\" y=\"184\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">колено прямое,<\/text><text x=\"75\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">взгляд вверх<\/text><text x=\"240\" y=\"184\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">колено согнуто,<\/text><text x=\"240\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">подбородок вниз<\/text><\/svg>", "calf": "<svg viewBox=\"0 0 320 205\"><line x1=\"8\" y1=\"172\" x2=\"312\" y2=\"172\" stroke=\"#DCCDB4\" stroke-width=\"3\" stroke-linecap=\"round\"/><polyline points=\"40.0,82.0 40.0,172.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"40.0,124.0 12.0,124.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"12.0,124.0 12.0,172.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"95.0,92.0 95.0,42.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><circle cx=\"95.0\" cy=\"27.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"0.18\"/><polyline points=\"95.0,92.0 96.0,130.0 97.0,166.0 110.0,167.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.18\"/><polyline points=\"91.0,84.0 92.0,122.0 93.0,157.0 104.0,167.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"95.0,84.0 95.0,34.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"95.0\" cy=\"8.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"95.0\" cy=\"19.0\" r=\"12.5\" fill=\"#2F6F6B\"/><polyline points=\"95.0,84.0 96.0,122.0 97.0,157.0 109.0,167.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"88.0,42.0 70.0,64.0 44.0,82.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"102.0,42.0 108.0,64.0 104.0,84.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M124.0,160.0 Q129.0,148.0 124.0,134.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"123.3,131.5 130.0,140.0 121.6,141.6\" fill=\"#E07A5F\"/><line x1=\"152\" y1=\"20\" x2=\"152\" y2=\"170\" stroke=\"#EADFCC\" stroke-width=\"2\" stroke-dasharray=\"4 6\"/><polyline points=\"302.0,14.0 302.0,172.0\" fill=\"none\" stroke=\"#B89A76\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"218.0,98.0 246.0,126.0 246.0,164.0 258.0,166.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"218.0,98.0 245.0,55.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"247.0\" cy=\"29.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"254.0\" cy=\"40.0\" r=\"12.5\" fill=\"#2F6F6B\"/><polyline points=\"218.0,98.0 199.0,132.0 180.0,166.0 194.0,167.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"191.0,135.0 176.0,160.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><polyline points=\"241.0,60.0 270.0,62.0 297.0,52.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"80\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">медленно на носки,<\/text><text x=\"80\" y=\"202\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">медленно вниз<\/text><text x=\"236\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">задняя нога прямая,<\/text><text x=\"236\" y=\"202\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">пятка на полу<\/text><\/svg>", "knee2chest": "<svg viewBox=\"40 60 270 108\"><rect x=\"20\" y=\"154\" width=\"280\" height=\"9\" rx=\"4.5\" fill=\"#E8D9C0\"/><polyline points=\"165.0,140.0 204.5,133.8 242.0,140.0 244.1,128.2\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"165.0,140.0 115.0,140.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"89.0\" cy=\"140.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"100.0\" cy=\"140.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"165.0,140.0 138.0,110.5 176.0,112.0 187.3,107.9\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"122.0,140.0 116.0,113.7 138.0,104.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M170.0,76.0 Q150.0,74.0 136.0,90.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"134.7,91.5 138.0,81.2 144.4,86.9\" fill=\"#E07A5F\"/><text x=\"205\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">колено к груди<\/text><\/svg>", "quad": "<svg viewBox=\"40 60 270 108\"><rect x=\"20\" y=\"154\" width=\"280\" height=\"9\" rx=\"4.5\" fill=\"#E8D9C0\"/><polyline points=\"168.0,132.0 206.6,142.6 244.0,136.0 255.3,140.1\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"125.0,132.0 100.7,143.8 78.0,136.0\" fill=\"none\" stroke=\"#8DB8B2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"168.0,132.0 118.0,132.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"21\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><circle cx=\"92.0\" cy=\"132.0\" r=\"6\" fill=\"#2F6F6B\"/><circle cx=\"103.0\" cy=\"132.0\" r=\"12.5\" fill=\"#2F6F6B\" opacity=\"1.0\"/><polyline points=\"168.0,132.0 207.6,126.3 172.0,113.0 178.0,102.6\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"12.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><polyline points=\"125.0,132.0 142.0,111.0 166.0,112.0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"1.0\"/><path d=\"M222.0,104.0 Q210.0,86.0 188.0,94.0\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0\"/><polygon points=\"186.1,94.7 193.9,87.2 196.9,95.4\" fill=\"#E07A5F\"/><text x=\"250\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#7A6A58\">мягко, без боли<\/text><text x=\"100\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#2F6F6B\">на здоровом боку<\/text><\/svg>", "mat": "<svg viewBox=\"0 0 64 64\"><rect x=\"6\" y=\"34\" width=\"52\" height=\"14\" rx=\"5\" fill=\"#DCEFEC\" stroke=\"#2F6F6B\" stroke-width=\"3\"/><path d=\"M14 41 q4 -4 8 0 t8 0 t8 0 t8 0\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M32 10 v16 M25 20 l7 7 7 -7\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "shoe": "<svg viewBox=\"0 0 64 64\"><path d=\"M8 44 V24 q0 -4 4 -4 h8 q2 8 10 10 l14 4 q12 3 12 10 v2 H8z\" fill=\"#DCEFEC\" stroke=\"#2F6F6B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#E07A5F\"/><\/svg>", "stool": "<svg viewBox=\"0 0 64 64\"><path d=\"M12 20 q10 8 20 0 q10 8 20 0 l-2 8 q-18 8 -36 0z\" fill=\"#DCEFEC\" stroke=\"#2F6F6B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M32 30 v20 M20 56 h24 M32 50 l-10 6 M32 50 l10 6\" fill=\"none\" stroke=\"#2F6F6B\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>", "clock": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"34\" r=\"22\" fill=\"#DCEFEC\" stroke=\"#2F6F6B\" stroke-width=\"3\"/><path d=\"M32 20 v14 l9 6\" fill=\"none\" stroke=\"#E07A5F\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 8 h12\" stroke=\"#2F6F6B\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>"};
+const KEY = "koleni.v1";
+
+/* ---------- содержание комплекса (Фаза 1, по PDF v2 от 27.11) ---------- */
+const EX = [
+ {id:"bike", n:1, title:"Велотренажёр", sub:"", svg:["bike"], dose:"10 минут", doseNote:"спокойный темп",
+  steps:["Поставь сопротивление на минимум.","Седло повыше: когда педаль внизу, колено почти прямое.","Крути спокойно, ровным темпом, сидя."],
+  why:"Движение «смазывает» сустав и уменьшает скованность.",
+  warn:"Не вставай на педалях и не прибавляй сопротивление в эту фазу.",
+  mode:{time:600}},
+ {id:"iso", n:2, title:"Удержание колена с резинкой", sub:"изометрия на стуле", svg:["iso"], dose:"5 × 30–45 с", doseNote:"отдых 1 мин · каждой ногой",
+  steps:["Сядь на стул ровно. Манжету надень на голень, резинку закрепи за ножку стула сзади.","Колено согнуто примерно на 60°: стопа впереди, чуть над полом.","Дави голенью вперёд в резинку и держи. Нога не двигается.","Сила — 50–70 % от максимума, боль не выше 3 из 10."],
+  why:"Удержание без движения хорошо снимает боль в колене.",
+  warn:"Не дави изо всех сил — половины силы достаточно. И дыши ровно, не задерживай дыхание.",
+  mode:{sets:5, hold:30, rest:60}},
+ {id:"bridge", n:3, title:"Мостик с резинкой", sub:"", svg:["bridge"], dose:"3 × 12", doseNote:"отдых 30–60 с",
+  steps:["Ляг на спину на каримат: колени согнуты, стопы на полу, резинка над коленями.","Слегка разведи колени в резинку и держи так.","Подними таз и задержись наверху на 2 секунды.","Медленно опустись."],
+  why:"Сильные ягодицы разгружают колени и бёдра.",
+  warn:"Колени не сводятся внутрь, поясница не прогибается — поднимают таз ягодицы.",
+  mode:{sets:3, rest:45}},
+ {id:"clam", n:4, title:"Ракушка с резинкой", sub:"на здоровом боку", svg:["clam"], dose:"3 × 12", doseNote:"на сторону · отдых 30–60 с",
+  steps:["Ляг на бок, который не болит. Колени согнуты, стопы вместе. Давят колени — подушку между ними.","Резинка над коленями. Не разжимая стоп, раскрой верхнее колено вверх.","Медленно опусти."],
+  why:"Боковая мышца бедра держит таз и колено ровно.",
+  extra:"Если на другом боку лежать больно — эту сторону пока пропусти.",
+  warn:"Таз не заваливается назад: бёдра всё время «друг над другом».",
+  mode:{sets:3, rest:45}},
+ {id:"slr", n:5, title:"Подъём прямой ноги", sub:"с манжетой", svg:["slr"], dose:"3 × 10", doseNote:"на каждую ногу · отдых 30–60 с",
+  steps:["Ляг на спину. Одна нога согнута, стопа на полу. На другой — манжета на лодыжке.","Напряги бедро прямой ноги: колено прямое, носок на себя.","Подними ногу до высоты колена согнутой ноги, задержись 2 секунды.","Медленно опусти."],
+  why:"Укрепляет переднюю мышцу бедра, не нагружая колено.",
+  warn:"Не роняй ногу вниз и не сгибай колено в подъёме.",
+  mode:{sets:3, rest:45}},
+ {id:"abd", n:6, title:"Отведение ноги стоя", sub:"с резинкой, у стола", svg:["abd"], dose:"3 × 10", doseNote:"на каждую ногу · отдых 30–60 с",
+  steps:["Встань боком к столу и держись за него рукой.","Манжету — на лодыжку дальней от стола ноги, резинку — вокруг второй лодыжки или за ножку стола.","Отведи прямую ногу в сторону, носок смотрит вперёд.","Медленно верни."],
+  why:"Укрепляет боковые мышцы бедра, которые держат таз.",
+  extra:"Именно стоя, а не лёжа на боку, — так не давим на больное бедро.",
+  warn:"Корпус ровный: не наклоняйся к столу и не разворачивай носок вверх.",
+  mode:{sets:3, rest:45}},
+ {id:"glide", n:7, title:"Скольжение седалищного нерва", sub:"", svg:["glide"], dose:"2 × 10", doseNote:"плавно, без боли",
+  steps:["Сядь ровно на стул.","Выпрями колено и одновременно подними взгляд вверх.","Затем согни колено и опусти подбородок к груди.","Плавно, туда-обратно, как маятник."],
+  why:"Нерв мягко «скользит» и меньше раздражается. Это не растяжка.",
+  warn:"Без натяжения. Жжёт, тянет или немеет — сделай движение меньше или остановись.",
+  mode:{sets:2, rest:30}},
+ {id:"calf", n:8, title:"Икра: на носки и растяжка", sub:"мягко, у стула и у стены", svg:["calf"], dose:"2 × 10", doseNote:"на носки · растяжка 2 × 30 с на каждую ногу",
+  steps:["Держись за спинку стула. Медленно поднимись на носки на двух ногах, задержись на секунду и так же медленно опустись.","Растяжка: встань лицом к стене, руки на стену. Ногу, которую тянешь, отставь назад — колено прямое, пятка на полу.","Чуть подайся вперёд, пока не почувствуешь мягкое натяжение в икре. Держи и дыши."],
+  why:"Мягкая работа и растяжка помогают икроножной мышце восстановиться.",
+  warn:"Растяжка — только лёгкое натяжение, без боли и без пружинистых движений. На носки — пока на двух ногах.",
+  mode:{sets:2, hold:30, rest:30}},
+ {id:"stretch", n:9, title:"Растяжка в конце", sub:"", svg:["knee2chest","quad"], caps:["Колено к груди, лёжа на спине","Передняя поверхность бедра, лёжа на боку"], dose:"по 2 × 30 с", doseNote:"каждое движение, на каждую сторону",
+  steps:["Лёжа на спине, обхвати ногу руками под коленом (за бедро) и мягко подтяни к груди.","Лёжа на здоровом боку, возьми верхнюю стопу рукой и мягко отведи ногу назад — до лёгкого натяжения спереди бедра."],
+  why:"Снимает напряжение после упражнений.",
+  warn:"Тяни мягко. Пятку не дотягивай до ягодицы: сильно сгибать колено пока не нужно.",
+  mode:{sets:2, hold:30, rest:15}}
+];
+const AREAS = ["левое колено","правое колено","поясница","бедро сбоку","икра"];
+const SWELL = ["нет","немного","заметно"];
+const FEELS = [["easy","🙂","Легко"],["ok","👌","Нормально"],["hard","😮","Тяжело"],["pain","🤕","Было больно"]];
+const FEEL_W = {easy:"легко", ok:"нормально", hard:"тяжело", pain:"было больно"};
+const FB_AREAS = ["колено Л","колено П","бедро","спина","икра"];
+const MOODS = [["great","😊","Хорошо"],["ok","🙂","Нормально"],["tired","😌","Устала"],["sore","😣","Побаливает"],["anx","😟","Тревожно"]];
+const SENSES = ["лёгкость","тепло в мышцах","приятная усталость","горжусь собой","скованность","тянет","ноет","не было сил"];
+const CHEER = ["Каждое занятие — вклад в сильные колени.","Не нужно идеально. Нужно понемногу.","Тело умеет восстанавливаться — ты ему помогаешь.","Спокойный темп — самый надёжный.","Сегодня достаточно сделать столько, сколько получится.","Регулярность важнее рекордов.","Ты уже делаешь главное — двигаешься бережно."];
+
+/* ---------- хранилище ---------- */
+let S = load();
+function load(){
+  try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && v.days) return v; }catch(e){}
+  return {theme:"auto", days:{}, personal:null, hello:0};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Не получилось сохранить — мало памяти?"); } }
+function iso(d){ const z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
+function today(){ return iso(new Date()); }
+function shift(dayIso, k){ const p=dayIso.split("-").map(Number); const d=new Date(p[0],p[1]-1,p[2]+k); return iso(d); }
+function day(k){ k=k||today(); if(!S.days[k]) S.days[k]={done:{}}; if(!S.days[k].done) S.days[k].done={}; return S.days[k]; }
+function peek(k){ return S.days[k]||{done:{}}; }
+function plan(){ const hide=(S.personal&&S.personal.hide)||[]; return EX.filter(e=>!hide.includes(e.id)); }
+function doseOf(e){ return (S.personal&&S.personal.dose&&S.personal.dose[e.id])||e.dose; }
+function doneCount(k){ const d=peek(k).done||{}; return plan().filter(e=>d[e.id]).length; }
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const WD=["вс","пн","вт","ср","чт","пт","сб"];
+function human(k){ const p=k.split("-").map(Number); return p[2]+" "+MON[p[1]-1]; }
+function wd(k){ const p=k.split("-").map(Number); return WD[new Date(p[0],p[1]-1,p[2]).getDay()]; }
+function short(k){ const p=k.split("-"); return p[2]+"."+p[1]; }
+function zone(p){ return p==null?"n":p<=3?"g":p<=5?"y":"r"; }
+
+/* ---------- тема ---------- */
+function applyTheme(){
+  const dark = S.theme==="dark" || (S.theme!=="light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark?"dark":"light");
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content = dark?"#121A1A":"#FBF7F0";
+}
+if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+
+/* ---------- личная настройка от Антона (код или ссылка #p=...) ---------- */
+function decodeCode(code){
+  code=String(code||"").trim(); const i=code.indexOf("#p="); if(i>=0) code=code.slice(i+3);
+  code=code.replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/"); while(code.length%4) code+="=";
+  const bin=atob(code); const bytes=new Uint8Array(bin.length); for(let j=0;j<bin.length;j++) bytes[j]=bin.charCodeAt(j);
+  const o=JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  if(!o || typeof o!=="object" || Array.isArray(o)) throw new Error("bad");
+  const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
+  const list=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").slice(0,12).map(x=>x.slice(0,240)):[];
+  const dose={}; if(o.dose&&typeof o.dose==="object") for(const e of EX) if(typeof o.dose[e.id]==="string") dose[e.id]=o.dose[e.id].slice(0,40);
+  const tip={}; if(o.tip&&typeof o.tip==="object") for(const e of EX) if(typeof o.tip[e.id]==="string") tip[e.id]=o.tip[e.id].slice(0,300);
+  return {tip:tip, ver:str(o.ver,40), name:str(o.name,30), tg:str(o.tg,40).replace(/[^A-Za-z0-9_]/g,""), msg:str(o.msg,600),
+          ok:list(o.ok), found:list(o.found), means:str(o.means,600), dose:dose, hide:list(o.hide).filter(id=>EX.some(e=>e.id===id)), at:today()};
+}
+function tryHashCode(){
+  if(location.hash.indexOf("#p=")!==0) return false;
+  try{ S.personal=decodeCode(location.hash); save(); history.replaceState(null,"",location.pathname+location.search+"#/today"); toastLater="Обновление от Антона принято ✓"; }
+  catch(e){ history.replaceState(null,"",location.pathname+location.search+"#/today"); toastLater="Эта ссылка не подошла. Попроси Антона прислать ещё раз."; }
+  return true;
+}
+let toastLater="";
+
+/* ---------- отклик по упражнениям → подсказка «обсудить с Антоном» ----------
+   Приложение план НЕ меняет: только помечает и предлагает спросить Антона. */
+function fbHistory(id){ return Object.keys(S.days).sort().map(k=>(S.days[k].fb||{})[id]).filter(f=>f&&(f.feel||f.pain!=null)); }
+function hint(id){
+  const h=fbHistory(id); if(!h.length) return null;
+  const bad=f=>f.feel==="pain"||(f.pain!=null&&f.pain>=4), easy=f=>f.feel==="easy"&&(f.pain==null||f.pain<=2);
+  if(h.length>=2&&h.slice(-2).every(bad)) return {k:"talk", short:"обсудить с Антоном", text:"Два раза подряд это упражнение даётся с болью. Пока делай его легче или пропусти — и напиши Антону, он подстроит. Так и задумано: комплекс подгоняется под тебя."};
+  if(h.length>=5&&h.slice(-5).every(easy)) return {k:"up", short:"можно усложнить — спроси Антона", text:"Пять раз подряд — легко и без боли. Похоже, ты готова к следующему шагу. Спроси Антона — он решит, как усложнить."};
+  return null;
+}
+function weekStats(){
+  const ks=[]; for(let i=6;i>=0;i--) ks.push(shift(today(),-i));
+  return plan().map(e=>{ let n=0, ps=[], c={easy:0,ok:0,hard:0,pain:0};
+    ks.forEach(k=>{ const d=peek(k); if(d.done&&d.done[e.id]) n++; const f=(d.fb||{})[e.id]; if(f){ if(f.pain!=null) ps.push(f.pain); if(f.feel) c[f.feel]++; } });
+    return {e:e, n:n, avg:ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null, c:c, hint:hint(e.id)}; });
+}
+function achievements(){
+  const ks=Object.keys(S.days), act=ks.filter(k=>doneCount(k)>0).length, full=ks.filter(k=>plan().length&&doneCount(k)===plan().length).length;
+  const checks=ks.reduce((a,k)=>a+(S.days[k].am&&S.days[k].am.pain!=null?1:0)+(S.days[k].pm&&S.days[k].pm.pain!=null?1:0),0);
+  const fbs=ks.reduce((a,k)=>a+Object.keys(S.days[k].fb||{}).length,0), st=Math.max(streak(),S.best||0);
+  return [["🌱","Первый шаг","первое занятие",act>=1],["🌿","Три дня подряд","серия из 3 дней",st>=3],["🌳","Неделя заботы","7 дней с занятиями",act>=7],
+          ["⭐","Полный комплекс","все упражнения за день",full>=1],["🏅","Десять комплексов","10 полных дней",full>=10],["🍃","Спокойное дыхание","подышала 2 минуты",(S.breaths||0)>=1],
+          ["📔","Честный дневник","10 отметок самочувствия",checks>=10],["💬","На связи с телом","15 откликов после упражнений",fbs>=15]];
+}
+
+/* ---------- сообщения Антону ---------- */
+function checkLine(c){ if(!c||c.pain==null) return "не отмечала"; let s="боль "+c.pain+"/10"; if(c.swell!=null) s+=", отёк "+SWELL[c.swell]; if(c.areas&&c.areas.length) s+=" ("+c.areas.join(", ")+")"; return s; }
+function msgDay(k){
+  const d=peek(k), p=plan(), miss=p.filter(e=>!d.done[e.id]).map(e=>e.n+". "+e.title);
+  let t="Антон, мой день "+short(k)+":\n";
+  t+="Упражнения: "+doneCount(k)+" из "+p.length+(miss.length&&miss.length<p.length?"\nНе сделала: "+miss.join("; "):"")+"\n";
+  t+="Утро: "+checkLine(d.am)+"\nВечер: "+checkLine(d.pm);
+  const fb=d.fb||{}, fl=p.filter(e=>fb[e.id]&&(fb[e.id].feel||fb[e.id].pain!=null)).map(e=>{ const f=fb[e.id]; return "• "+e.n+". "+e.title+": "+[f.feel?FEEL_W[f.feel]:"", f.pain!=null?"боль "+f.pain+"/10":"", f.areas&&f.areas.length?f.areas.join(", "):""].filter(Boolean).join(", "); });
+  if(fl.length) t+="\nКак прошли упражнения:\n"+fl.join("\n");
+  if(d.after&&(d.after.mood||(d.after.sense||[]).length)){ const m=MOODS.find(x=>x[0]===d.after.mood); t+="\nПосле комплекса: "+[m?m[2].toLowerCase():"",(d.after.sense||[]).join(", ")].filter(Boolean).join("; "); }
+  if(d.note) t+="\nЗаметка: "+d.note;
+  return t;
+}
+function msgWeek(){
+  let t="Антон, моя неделя:\n";
+  for(let i=6;i>=0;i--){ const k=shift(today(),-i), d=peek(k);
+    const a=d.am&&d.am.pain!=null?d.am.pain:"–", b=d.pm&&d.pm.pain!=null?d.pm.pain:"–";
+    const sw=Math.max(d.am&&d.am.swell||0, d.pm&&d.pm.swell||0);
+    t+=wd(k)+" "+short(k)+" · упр. "+doneCount(k)+"/"+plan().length+" · боль утро "+a+", вечер "+b+(sw?" · отёк "+SWELL[sw]:"")+(d.note?" · «"+d.note+"»":"")+"\n";
+  }
+  t+="\nПо упражнениям за 7 дней:\n";
+  weekStats().forEach(w=>{ const c=w.c, marks=[c.easy?"легко ×"+c.easy:"",c.ok?"нормально ×"+c.ok:"",c.hard?"тяжело ×"+c.hard:"",c.pain?"больно ×"+c.pain:""].filter(Boolean).join(", ");
+    t+="• "+w.e.n+". "+w.e.title+" — "+w.n+" раз"+(w.avg!=null?", боль в среднем "+w.avg.toFixed(1):"")+(marks?"; "+marks:"")+(w.hint?" → "+(w.hint.k==="talk"?"ОБСУДИТЬ: облегчить или убрать?":"можно усложнить?"):"")+"\n"; });
+  return t.trim();
+}
+function sendToAnton(text){
+  try{ if(navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{}); }catch(e){}
+  const tg=S.personal&&S.personal.tg;
+  if(tg){ location.href="https://t.me/"+tg+"?text="+encodeURIComponent(text); return; }
+  if(navigator.share){ navigator.share({text:text}).catch(()=>{}); return; }
+  location.href="tg://msg?text="+encodeURIComponent(text);
+}
+
+/* ---------- мелочи интерфейса ---------- */
+const app=document.getElementById("app");
+let toastT=0;
+function toast(t){ let el=document.querySelector(".toast"); if(!el){ el=document.createElement("div"); el.className="toast"; document.body.appendChild(el); }
+  el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{el.hidden=true;},2600); }
+function go(r){ location.hash="#/"+r; }
+function scaleHtml(val,name){ let h='<div class="scale'+(val==null?" none":"")+'">'; for(let i=0;i<=10;i++) h+='<button class="'+zone(i)+(val===i?" on":"")+'" data-act="pain" data-name="'+name+'" data-v="'+i+'" aria-label="боль '+i+'">'+i+'</button>';
+  return h+'</div><div class="ends"><span>нет боли</span><span>очень сильная</span></div>'; }
+function greet(){ const h=new Date().getHours(); return h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер"; }
+function streak(){ let n=0, k=today(); if(!doneCount(k)) k=shift(k,-1); while(doneCount(k)>0){ n++; k=shift(k,-1); } return n; }
+function days(n){ return n+" "+(n%10===1&&n%100!==11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дня":"дней"); }
+
+/* ---------- экраны ---------- */
+function vHello(){
+  return '<div class="kick">Домашний комплекс</div><h1>Мои колени</h1>'+
+  '<p>Здесь твои упражнения на каждый день, таймер и дневник самочувствия. Понемногу, но каждый день.</p>'+
+  '<div class="card teal"><h3>Твои записи — только твои</h3><ul class="check"><li>Всё, что ты отмечаешь, хранится <b>только в этом телефоне</b>.</li><li>Само никуда не уходит — у приложения нет своего сервера.</li><li>Антон видит только то, что ты <b>сама отправишь</b> ему в Telegram.</li><li>Удалить всё можно в любой момент: «Ещё» → «Удалить мои записи».</li></ul></div>'+
+  '<div class="card"><p class="small muted" style="margin:0">Комплекс подобран Антоном (физиотерапевт) с учётом заключений твоих врачей. Приложение не ставит диагнозы и не заменяет осмотр врача.</p></div>'+
+  '<button class="btn" data-act="hello">Понятно, начнём</button>';
+}
+
+function advice(c, prev){
+  if(!c||c.pain==null) return "";
+  if(c.pain>=8) return '<div class="card hot"><h3>Сегодня отдыхаем</h3><p>Упражнения сегодня пропусти. Ноги вверх на 10 минут, холод 10–15 минут через ткань.</p><p style="margin:0">Напиши Антону сейчас — вместе решим, что дальше. Один трудный день ничего не отменяет.</p></div>'+
+     '<button class="btn" data-act="send-day">Написать Антону</button><button class="btn ghost sm" data-go="calm/doctor">Когда нужен врач</button>';
+  if(c.pain>=6) return '<div class="card hot"><h3>Щадящий день</h3><p>Силовые упражнения сегодня не делаем. Отдых, ноги вверх, холод через ткань.</p><p style="margin:0">Напиши Антону — он подскажет, как подстроить нагрузку. Такие дни бывают, это не шаг назад.</p></div>'+
+     '<button class="btn" data-act="send-day">Написать Антону</button>';
+  if(c.pain>=4) return '<div class="card mid"><h3>Сегодня — легче</h3><p style="margin:0">Меньше подходов, спокойнее темп. Во время упражнения боль выше 5 — остановись. Это обычная волна, а не шаг назад.</p></div>';
+  if(prev&&prev.pain!=null&&(c.pain>=prev.pain+2||(c.swell||0)>(prev.swell||0))) return '<div class="card mid"><h3>Чуть больше, чем вчера</h3><p style="margin:0">Так бывает после нагрузки или долгой смены. Сегодня сделай немного меньше подходов — и смотри, как будет завтра утром.</p></div>';
+  return '<div class="card ok"><h3>Спокойный день</h3><p style="margin:0">Боль в зелёной зоне. Делай комплекс как обычно.</p></div>';
+}
+
+function vToday(){
+  const k=today(), d=peek(k), p=plan(), n=doneCount(k), all=p.length, pct=all?n/all:0, C=2*Math.PI*40;
+  const name=S.personal&&S.personal.name?", "+esc(S.personal.name):"";
+  const st=streak();
+  let h='<div class="kick">'+wd(k)+", "+human(k)+'</div><h1>'+greet()+name+'</h1>';
+  h+='<div class="card hero"><div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="var(--teal)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="n">'+n+'<small>из '+all+'</small></div></div><div>'+
+     (n===all&&all?'<h3>Комплекс сделан ✓</h3><p class="small muted" style="margin:0">Отлично. Теперь отдых — мышцы крепнут именно в нём.</p>':
+      n?'<h3>Хорошо идёшь</h3><p class="small muted" style="margin:0">Осталось '+(all-n)+'. Можно с перерывами — в сумме 15–20 минут.</p>':
+        '<h3>15–20 минут для себя</h3><p class="small muted" style="margin:0">Понемногу, но каждый день. Начни с велотренажёра.</p>')+
+     (st>=2?'<p class="small" style="margin:6px 0 0;color:var(--ok);font-weight:700">'+days(st)+' подряд 🌿</p>':'')+'</div></div>';
+  h+='<p class="small muted" style="text-align:center;margin:-2px 0 12px">'+CHEER[new Date().getDate()%CHEER.length]+'</p>';
+  if(S.personal&&S.personal.msg) h+='<div class="card teal"><div class="kick">От Антона'+(S.personal.ver?" · "+esc(S.personal.ver):"")+'</div><p style="margin:4px 0 0">'+esc(S.personal.msg)+'</p></div>';
+
+  const late=new Date().getHours()>=15;
+  const row=(slot,ico,title)=>{ const c=d[slot]; return '<div class="card"><button class="checkin" data-go="check/'+slot+'"><span class="ico">'+ico+'</span><span><b>'+title+'</b><br><span class="small muted">'+(c&&c.pain!=null?checkLine(c):"как колени? 20 секунд")+'</span></span><span class="go">'+(c&&c.pain!=null?"изменить":"отметить")+'</span></button></div>'; };
+  h+=row("am","☀️","Утро");
+  h+=advice(d.am, peek(shift(k,-1)).am);
+
+  h+='<h2>Упражнения на сегодня</h2>';
+  for(const e of p){ h+='<div class="ex'+(d.done[e.id]?" done":"")+'"><button class="thumb" data-go="ex/'+e.id+'" aria-label="открыть">'+SVG[e.svg[0]]+'</button><button class="t" data-go="ex/'+e.id+'"><b>'+e.n+". "+esc(e.title)+'</b><span>'+esc(doseOf(e))+'</span>'+(hint(e.id)?'<br><span class="badge '+hint(e.id).k+'">'+hint(e.id).short+'</span>':'')+'</button><button class="chk" data-act="toggle" data-id="'+e.id+'" aria-label="сделала">✓</button></div>'; }
+  h+='<p class="small muted">Нажми на упражнение — там картинка, как делать, и таймер. Кружок справа — «сделала».</p>';
+
+  if(n===all&&all){ const m=d.after&&MOODS.find(x=>x[0]===d.after.mood); h+='<div class="card teal"><button class="checkin" data-go="after"><span class="ico">'+(m?m[1]:"💛")+'</span><span><b>После комплекса</b><br><span class="small muted">'+(m?m[2]+((d.after.sense||[]).length?" · "+d.after.sense.join(", "):""):"как ты себя чувствуешь?")+'</span></span><span class="go">'+(m?"изменить":"отметить")+'</span></button></div>'; }
+  if(late||d.pm) { h+='<h2>Вечер</h2>'+row("pm","🌙","Вечер")+(d.pm?advice(d.pm,null):""); }
+  h+='<label class="lbl" for="note">Заметка за день <span class="muted" style="font-weight:400">(по желанию)</span></label><textarea id="note" data-act="note" placeholder="Что беспокоило, после чего стало лучше или хуже…">'+esc(d.note||"")+'</textarea>';
+  h+='<div style="height:12px"></div><button class="btn" data-act="send-day">Отправить итог дня Антону</button>'+
+     '<p class="small muted">Откроется Telegram с готовым текстом — можно дописать или сказать голосовым.</p>';
+  return h;
+}
+
+function vCheck(slot){
+  const d=day(), c=d[slot]||{};
+  let h='<button class="back" data-go="today">‹ Назад</button><h1>'+(slot==="am"?"Утро":"Вечер")+': как колени?</h1>';
+  h+='<label class="lbl">Боль сейчас, от 0 до 10</label>'+scaleHtml(c.pain,slot);
+  h+='<label class="lbl">Отёк</label><div class="seg">'+SWELL.map((s,i)=>'<button class="'+(c.swell===i?"on":"")+'" data-act="swell" data-name="'+slot+'" data-v="'+i+'">'+s+'</button>').join("")+'</div>';
+  h+='<label class="lbl">Где чувствуется <span class="muted" style="font-weight:400">(если есть)</span></label><div class="chips">'+AREAS.map(a=>'<button class="chip'+((c.areas||[]).includes(a)?" on":"")+'" data-act="area" data-name="'+slot+'" data-v="'+a+'">'+a+'</button>').join("")+'</div>';
+  h+='<div style="height:8px"></div><button class="btn" data-go="today">Готово</button>';
+  h+='<p class="small muted">0–3 — можно заниматься · 4–5 — легче · 6 и выше — стоп и напиши Антону.</p>';
+  return h;
+}
+
+function vEx(id){
+  const e=EX.find(x=>x.id===id); if(!e) return vToday();
+  const d=peek(today()), p=plan(), i=p.indexOf(e), next=p[i+1];
+  let h='<button class="back" data-go="today">‹ К списку</button><div class="kick">Упражнение '+e.n+' из '+EX.length+'</div><h1>'+esc(e.title)+'</h1>'+(e.sub?'<p class="muted" style="margin-top:-2px">'+esc(e.sub)+'</p>':"");
+  e.svg.forEach((s,j)=>{ h+='<div class="ill">'+(e.caps?'<div class="cap">'+esc(e.caps[j])+'</div>':"")+SVG[s]+'</div>'; });
+  const hi=hint(e.id), tip=S.personal&&S.personal.tip&&S.personal.tip[e.id];
+  if(tip) h+='<div class="card teal"><div class="kick">От Антона</div><p style="margin:4px 0 0">'+esc(tip)+'</p></div>';
+  if(hi) h+='<div class="card '+(hi.k==="talk"?"mid":"ok")+'"><h3>'+(hi.k==="talk"?"Обсудить с Антоном":"Получается легко")+'</h3><p>'+hi.text+'</p><button class="btn soft sm" data-act="send-ex" data-id="'+e.id+'" style="margin:0">Написать Антону про это упражнение</button></div>';
+  h+='<div class="dose"><div class="l">Сколько</div><div class="v">'+esc(doseOf(e))+'</div><div class="small">'+esc(e.doseNote)+'</div></div>';
+  h+='<div class="card timer" id="timer"></div>';
+  h+='<h2>Как делать</h2><ol class="steps">'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>';
+  h+='<div class="card teal"><div class="kick">Зачем это</div><p style="margin:4px 0 0">'+esc(e.why)+'</p>'+(e.extra?'<p class="small" style="margin:8px 0 0">'+esc(e.extra)+'</p>':"")+'</div>';
+  h+='<div class="warn"><b>Важно:</b> '+esc(e.warn)+'</div>';
+  h+='<div class="card"><b>Светофор боли</b><p class="small muted" style="margin:4px 0 0">0–3 — продолжай · 4–5 — сделай легче · 6 и выше — прекрати это упражнение.</p></div>';
+  h+='<button class="btn'+(d.done[e.id]?" soft":"")+'" data-act="done" data-id="'+e.id+'" data-next="'+(next?next.id:"")+'">'+(d.done[e.id]?"Сделано ✓ (снять отметку)":"Сделала ✓")+'</button>';
+  if(next) h+='<button class="btn ghost sm" data-go="ex/'+next.id+'">Дальше: '+esc(next.title)+' ›</button>';
+  return h;
+}
+
+function vFb(id){
+  const e=EX.find(x=>x.id===id); if(!e) return vToday(); const f=(peek(today()).fb||{})[id]||{}, p=plan(), next=p[p.indexOf(e)+1], allDone=doneCount(today())===p.length;
+  let h='<div class="kick">Сделано ✓ · '+e.n+'. '+esc(e.title)+'</div><h1>Как прошло?</h1>';
+  h+='<div class="feel">'+FEELS.map(x=>'<button class="'+(f.feel===x[0]?"on":"")+'" data-act="fb-feel" data-id="'+id+'" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join("")+'</div>';
+  h+='<label class="lbl">Боль во время, от 0 до 10 <span class="muted" style="font-weight:400">(по желанию)</span></label><div class="scale'+(f.pain==null?" none":"")+'">'+Array.from({length:11},(_,i)=>'<button class="'+zone(i)+(f.pain===i?" on":"")+'" data-act="fb-pain" data-id="'+id+'" data-v="'+i+'">'+i+'</button>').join("")+'</div>';
+  if(f.feel==="pain"||(f.pain!=null&&f.pain>=1)||(f.areas||[]).length) h+='<label class="lbl">Где чувствовалось</label><div class="chips">'+FB_AREAS.map(a=>'<button class="chip'+((f.areas||[]).includes(a)?" on":"")+'" data-act="fb-area" data-id="'+id+'" data-v="'+a+'">'+a+'</button>').join("")+'</div>';
+  if(f.feel==="pain"||(f.pain!=null&&f.pain>=6)) h+='<div class="card mid"><p style="margin:0">Спасибо, что отметила. В следующий раз сделай это упражнение легче или пропусти — Антон увидит это в итоге и подстроит комплекс.</p></div>';
+  else if(f.feel==="easy") h+='<div class="card ok"><p style="margin:0">Отлично. Так и должно ощущаться, когда мышцы крепнут.</p></div>';
+  else if(f.feel==="hard") h+='<div class="card teal"><p style="margin:0">Тяжело — не значит плохо. Мышцы работают. Отдохни минутку перед следующим.</p></div>';
+  h+='<div style="height:8px"></div><button class="btn" data-go="'+(allDone?"after":next?"ex/"+next.id:"today")+'">'+(allDone?"Дальше":next?"Дальше: "+esc(next.title)+" ›":"Готово")+'</button><button class="btn ghost sm" data-go="today">К списку</button>';
+  return h;
+}
+function vAfter(){
+  const a=peek(today()).after||{};
+  let h='<div class="kick">Комплекс сделан</div><h1>Ты молодец 🌿</h1><p>Сегодня ты позаботилась о своих коленях. Как ты сейчас?</p>';
+  h+='<div class="moods">'+MOODS.map(x=>'<button class="'+(a.mood===x[0]?"on":"")+'" data-act="mood" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join("")+'</div>';
+  h+='<label class="lbl">Что чувствую <span class="muted" style="font-weight:400">(можно несколько)</span></label><div class="chips">'+SENSES.map(x=>'<button class="chip'+((a.sense||[]).includes(x)?" on":"")+'" data-act="sense" data-v="'+x+'">'+x+'</button>').join("")+'</div>';
+  if(a.mood==="anx") h+='<div class="card teal"><p>Тревога после нагрузки — частая гостья. Давай подышим две минуты, станет легче.</p><button class="btn soft sm" data-go="calm/breath" style="margin:0">Подышать</button></div>';
+  if(a.mood==="sore") h+='<div class="card mid"><p style="margin:0">Ноги вверх на 10 минут, холод через ткань 10–15 минут. Утром отметь, как колени, — по правилу «наутро не хуже».</p></div>';
+  h+='<label class="lbl" for="note">Заметка <span class="muted" style="font-weight:400">(по желанию)</span></label><textarea id="note" placeholder="Что хочется запомнить или рассказать Антону…">'+esc(peek(today()).note||"")+'</textarea>';
+  h+='<p class="small muted">Проще голосом? Нажми «Отправить итог» и надиктуй голосовое прямо в Telegram.</p><button class="btn" data-act="send-day">Отправить итог дня Антону</button><button class="btn ghost sm" data-go="today">Готово</button>';
+  return h;
+}
+
+/* ---------- таймер и подходы ---------- */
+const T={id:null, e:null, set:0, left:0, total:0, phase:"idle", end:0, iv:0, lock:null};
+function fmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function timerInit(e){ clearInterval(T.iv); T.id=e.id; T.e=e; T.set=0; T.phase="idle"; T.left=e.mode.time||e.mode.hold||0; timerDraw(); }
+function timerDraw(){
+  const el=document.getElementById("timer"); if(!el||!T.e) return; const m=T.e.mode; let h="";
+  if(m.time){
+    h+='<div class="what">'+(T.phase==="run"?"Крутим спокойно":T.phase==="end"?"Готово! Отлично.":"Таймер")+'</div><div class="big">'+fmt(T.left)+'</div>';
+    h+=T.phase==="run"?'<button class="btn ghost sm" data-act="t-pause">Пауза</button>':T.phase==="end"?"":'<button class="btn sm" data-act="t-start" data-sec="'+T.left+'" data-ph="run">'+(T.left<m.time?"Продолжить":"Старт")+'</button>';
+  }else{
+    h+='<div class="what">'+(T.phase==="run"?"Держим… дыши ровно":T.phase==="rest"?"Отдых":T.set>=m.sets?"Все подходы сделаны ✓":"Подход "+(T.set+1)+" из "+m.sets)+'</div>';
+    h+='<div class="dots">'+Array.from({length:m.sets},(_,i)=>'<i class="'+(i<T.set?"on":"")+'"></i>').join("")+'</div>';
+    if(T.phase==="run"||T.phase==="rest") h+='<div class="big">'+fmt(T.left)+'</div><button class="btn ghost sm" data-act="t-skip">'+(T.phase==="rest"?"Пропустить отдых":"Стоп")+'</button>';
+    else if(T.set<m.sets){
+      if(m.hold) h+='<div class="row"><button class="btn sm" data-act="t-start" data-sec="'+m.hold+'" data-ph="run">Таймер '+m.hold+' с</button>'+(T.e.id==="iso"?'<button class="btn soft sm" data-act="t-start" data-sec="45" data-ph="run">45 с</button>':"")+'</div>';
+      h+='<button class="btn '+(m.hold?"ghost":"")+' sm" data-act="t-set">Подход сделан</button>';
+    } else h+='<button class="btn ghost sm" data-act="t-reset">Ещё раз (другая нога)</button>';
+  }
+  el.innerHTML=h;
+}
+function timerRun(sec, phase){
+  clearInterval(T.iv); T.phase=phase; T.left=sec; T.end=Date.now()+sec*1000;
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(l=>{T.lock=l;}).catch(()=>{}); }catch(e){}
+  T.iv=setInterval(()=>{ T.left=(T.end-Date.now())/1000; if(T.left<=0){ timerEnd(); } else { const b=document.querySelector("#timer .big"); if(b) b.textContent=fmt(T.left); else clearInterval(T.iv); } },250);
+  timerDraw();
+}
+function timerEnd(){
+  clearInterval(T.iv); try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(e){} try{ if(T.lock){T.lock.release(); T.lock=null;} }catch(e){}
+  const m=T.e.mode;
+  if(m.time){ T.phase="end"; T.left=0; }
+  else if(T.phase==="run"){ T.set++; if(T.set<m.sets&&m.rest){ timerRun(m.rest,"rest"); return; } T.phase="idle"; }
+  else { T.phase="idle"; }
+  timerDraw();
+}
+
+/* ---------- дневник ---------- */
+function avgPain(k){ const d=peek(k), v=[d.am,d.pm].filter(c=>c&&c.pain!=null).map(c=>c.pain); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; }
+function vDiary(){
+  const N=14, ks=[]; for(let i=N-1;i>=0;i--) ks.push(shift(today(),-i));
+  const pts=ks.map(avgPain), any=pts.some(v=>v!=null);
+  const active7=ks.slice(-7).filter(k=>doneCount(k)>0).length;
+  const mean=a=>{ a=a.filter(v=>v!=null); return a.length?a.reduce((x,y)=>x+y,0)/a.length:null; };
+  const w1=mean(pts.slice(-7)), w0=mean(pts.slice(0,7));
+  let h='<div class="kick">14 дней</div><h1>Мой дневник</h1>';
+  let good='';
+  if(active7) good+='<li>Занималась <b>'+days(active7)+' из 7</b> за эту неделю.</li>';
+  if(streak()>=2) good+='<li><b>'+days(streak())+' подряд</b> — регулярность важнее всего.</li>';
+  if(w1!=null&&w0!=null&&w1<=w0-0.5) good+='<li>Боль в среднем <b>ниже</b>, чем на прошлой неделе: '+w1.toFixed(1)+' против '+w0.toFixed(1)+'.</li>';
+  else if(w1!=null&&w0!=null&&Math.abs(w1-w0)<0.5) good+='<li>Боль держится ровно — колени справляются с нагрузкой.</li>';
+  else if(w1!=null&&w1<=3) good+='<li>Боль в среднем в зелёной зоне: '+w1.toFixed(1)+' из 10.</li>';
+  h+= good?'<div class="card ok"><h3>Что получается</h3><ul class="check">'+good+'</ul></div>':'<div class="card teal"><p style="margin:0">Отмечай утро, вечер и упражнения — здесь появится твой прогресс. Первые изменения обычно видны через 2–3 недели.</p></div>';
+  if(w1!=null&&w0!=null&&w1>w0+1) h+='<div class="card mid"><p style="margin:0">Эта неделя чуть труднее прошлой. Это волна, так бывает. Отправь неделю Антону — подстроим нагрузку.</p></div>';
+
+  if(any){ const W=330,H=120,x=i=>18+i*(W-30)/(N-1),y=v=>12+(10-v)*(H-34)/10; let path="",dots="";
+    pts.forEach((v,i)=>{ if(v==null) return; path+=(path?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1)+" "; dots+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="4.5" fill="'+(v<=3?"#5FA35D":v<=5?"#C79C2C":"#D98A4E")+'"/>'; });
+    h+='<div class="card"><b>Боль по дням</b><svg class="chart" viewBox="0 0 '+W+' '+H+'"><rect x="14" y="'+y(3)+'" width="'+(W-22)+'" height="'+(y(0)-y(3))+'" fill="var(--ok-bg)" rx="6"/>'+
+       '<text x="'+(W-12)+'" y="'+(y(3)+13)+'" text-anchor="end" font-size="10" fill="var(--ok)">зелёная зона 0–3</text>'+
+       '<path d="'+path+'" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+dots+
+       '<text x="18" y="'+(H-2)+'" font-size="10" fill="var(--muted)">'+short(ks[0])+'</text><text x="'+(W-12)+'" y="'+(H-2)+'" text-anchor="end" font-size="10" fill="var(--muted)">сегодня</text></svg></div>'; }
+
+  h+='<div class="card">';
+  const pl=plan().length;
+  ks.slice().reverse().forEach(k=>{ const d=peek(k), n=doneCount(k); const pill=c=>c&&c.pain!=null?'<span class="pill '+zone(c.pain)+'">'+c.pain+'</span>':'<span class="pill n">–</span>';
+    h+='<div class="day"><div class="d">'+short(k)+'<small>'+(k===today()?"сегодня":wd(k))+'</small></div><div class="bar"><i style="width:'+(pl?n/pl*100:0)+'%"></i></div><div class="small" style="flex:0 0 34px;text-align:right">'+n+'/'+pl+'</div><div>'+pill(d.am)+pill(d.pm)+'</div></div>'; });
+  h+='<p class="small muted" style="margin:8px 0 0">Полоска — сколько упражнений сделано. Цифры — боль утром и вечером.</p></div>';
+  const ws=weekStats();
+  if(ws.some(w=>w.n)){ h+='<h2>Упражнения за неделю</h2><div class="card">'+ws.map(w=>{ const c=w.c; return '<div class="wk"><b>'+w.e.n+'. '+esc(w.e.title)+'</b><div class="small muted">'+w.n+' раз'+(w.avg!=null?' · боль в среднем '+w.avg.toFixed(1):'')+(c.easy?' · легко ×'+c.easy:'')+(c.hard?' · тяжело ×'+c.hard:'')+(c.pain?' · больно ×'+c.pain:'')+'</div>'+(w.hint?'<span class="badge '+w.hint.k+'">'+w.hint.short+'</span>':'')+'</div>'; }).join("")+'<p class="small muted" style="margin:8px 0 0">Менять комплекс решает Антон — отправь ему неделю, он подстроит.</p></div>'; }
+  const ac=achievements(); h+='<h2>Мои шаги</h2><div class="ach">'+ac.map(x=>'<div class="'+(x[3]?"":"no")+'"><span>'+x[0]+'</span><b>'+x[1]+'</b>'+(x[3]?"получено":x[2])+'</div>').join("")+'</div><p class="small muted" style="margin-top:8px">Без спешки. Шаги открываются сами, когда приходит время.</p>';
+  h+='<button class="btn" data-act="send-week">Отправить неделю Антону</button><button class="btn ghost sm" data-go="preview/week">Посмотреть, что уйдёт</button>';
+  return h;
+}
+function vPreview(kind){
+  const t=kind==="week"?msgWeek():msgDay(today());
+  return '<button class="back" data-go="'+(kind==="week"?"diary":"today")+'">‹ Назад</button><h1>Что уйдёт Антону</h1><p class="muted">Только этот текст. Ты увидишь его в Telegram и сама нажмёшь «Отправить».</p><div class="card"><pre class="msg">'+esc(t)+'</pre></div>'+
+         '<button class="btn" data-act="send-'+kind+'">Открыть Telegram</button><button class="btn ghost sm" data-act="copy-'+kind+'">Скопировать текст</button>';
+}
+
+/* ---------- «Спокойно» ---------- */
+function okBlock(){
+  const P=S.personal; if(!P||!(P.ok.length||P.found.length)) return "";
+  let h="";
+  if(P.ok.length) h+='<div class="card ok"><h3>Уже проверено — в порядке</h3><ul class="check">'+P.ok.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></div>';
+  if(P.found.length) h+='<div class="card"><h3>Что нашли</h3><ul class="clean">'+P.found.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+(P.means?'<p style="margin:10px 0 0"><b>Что это значит.</b> '+esc(P.means)+'</p>':"")+'</div>';
+  return h;
+}
+function vCalm(){
+  let h='<div class="kick">Если тревожно</div><h1>Спокойно. Ты не одна</h1><p>Тревога о здоровье — это нормально. Давай сначала выдохнем, а потом посмотрим, что на самом деле происходит.</p>';
+  h+='<button class="btn" data-go="calm/breath">Подышать 2 минуты</button>';
+  h+=okBlock();
+  h+='<div class="card ok"><h3>Это нормально</h3><ul class="check"><li>Лёгкая усталость в мышцах после занятия — проходит за день-два.</li><li>Боль до 3 из 10 во время упражнения.</li><li>Хруст или щелчок в колене без боли.</li><li>К вечеру после смены ноги устают сильнее.</li><li>Хорошие и трудные дни чередуются — это волна, а не шаг назад.</li></ul></div>';
+  h+='<div class="card mid"><h3>Напиши Антону</h3><ul class="clean"><li>Боль 4–5 держится два-три дня подряд.</li><li>Наутро хуже, чем вчера, — два дня подряд.</li><li>Не уверена, правильно ли делаешь упражнение.</li><li>Хочется что-то поменять в комплексе.</li><li>Просто тревожно — так тоже можно.</li></ul></div>';
+  h+='<button class="btn soft" data-act="send-free">Написать Антону</button>';
+  h+='<button class="btn ghost sm" data-go="calm/doctor">Когда нужен врач сегодня</button>';
+  return h;
+}
+function vDoctor(){
+  return '<button class="back" data-go="calm">‹ Назад</button><h1>Когда нужен врач сегодня</h1><p>Это редкость — просто полезно знать. Если есть хоть один пункт, не жди и не терпи:</p>'+
+  '<div class="card hot"><ul class="clean"><li>Колено резко опухло, горячее, красное, и поднялась температура.</li><li>Внезапная слабость в стопе или онемение в промежности.</li><li>Вдруг не получается помочиться или удержать мочу.</li></ul></div>'+
+  '<div class="card"><p><b>Что делать:</b> в тот же день — к врачу или в отделение неотложной помощи (Urgencias). Если совсем плохо — звони <b>112</b>.</p><p style="margin:0">И напиши Антону — он будет рядом.</p></div>'+
+  '<a class="btn" href="tel:112">Позвонить 112</a><button class="btn ghost sm" data-act="send-free">Написать Антону</button>'+
+  '<div class="card teal"><p style="margin:0">Ничего из этого нет? Тогда это не срочно. Вернись на шаг назад — там список того, что нормально.</p></div>';
+}
+let breathT=0;
+function vBreath(){ return '<button class="back" data-go="calm">‹ Назад</button><h1>Дышим 2 минуты</h1><p class="muted">Вдох носом на 4 счёта, выдох ртом на 6. Длинный выдох успокаивает тело.</p><div class="breath"><div class="orb" id="orb">Готова?</div><div class="small muted" id="bcount">12 спокойных вдохов</div></div><button class="btn" data-act="breath" id="bbtn">Начать</button>'; }
+function breathStart(){
+  clearTimeout(breathT); const orb=document.getElementById("orb"), cnt=document.getElementById("bcount"), btn=document.getElementById("bbtn"); if(!orb) return; let n=0; btn.hidden=true;
+  const step=()=>{ if(!document.body.contains(orb)) return; if(n>=12){ orb.className="orb"; orb.textContent="Хорошо"; cnt.textContent="Ты молодец. Тело успокоилось."; btn.hidden=false; btn.textContent="Ещё раз"; return; }
+    n++; orb.className="orb in"; orb.textContent="Вдох"; cnt.textContent=n+" из 12";
+    breathT=setTimeout(()=>{ if(!document.body.contains(orb)) return; orb.className="orb out"; orb.textContent="Выдох"; breathT=setTimeout(step,6000); },4000); };
+  step();
+}
+
+/* ---------- «Ещё» ---------- */
+function vMore(){
+  return '<div class="kick">Памятки и настройки</div><h1>Ещё</h1><div class="card">'+
+  '<button class="link" data-go="more/can">Что можно, а с чем осторожно</button><button class="link" data-go="more/rules">Как понять, что нагрузка правильная</button><button class="link" data-go="more/salon">На работе в салоне</button><button class="link" data-go="more/phase2">Что будет дальше (фаза 2)</button></div>'+
+  '<div class="card"><button class="link" data-go="more/papers">Мои бумаги и сроки <span class="soon">скоро</span></button><button class="link" data-go="more/work">Для работы в салоне <span class="soon">скоро</span></button></div><div class="card"><button class="link" data-go="more/code">Обновление от Антона</button><button class="link" data-go="more/privacy">Мои записи и приватность</button></div>'+
+  '<label class="lbl">Оформление</label><div class="seg">'+[["auto","Как в телефоне"],["light","Светлое"],["dark","Тёмное"]].map(t=>'<button class="'+(S.theme===t[0]?"on":"")+'" data-act="theme" data-v="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>'+
+  '<p class="small muted" style="margin-top:18px">Комплекс подобран Антоном (физиотерапевт) с учётом заключений твоих врачей. Это не замена осмотра врача.<br>Версия приложения '+APP_VER+(S.personal&&S.personal.ver?" · комплекс: "+esc(S.personal.ver):"")+'</p>';
+}
+function vCan(){ return '<button class="back" data-go="more">‹ Назад</button><h1>Что можно, а с чем пока осторожно</h1><p class="muted">Это касается обоих коленей.</p>'+
+  '<div class="card ok"><h3>Можно смело</h3><ul class="check"><li>велотренажёр;</li><li>упражнения с удержанием (изометрия);</li><li>мостики и упражнения для ягодиц;</li><li>ходьба в комфортном темпе;</li><li>мягкая работа для икры: на носки и растяжка у стены;</li><li>неглубокие приседания до стула — в фазе 2.</li></ul></div>'+
+  '<div class="card mid"><h3>Пока беречься</h3><ul class="clean"><li>глубоких приседаний с весом — ниже стула не опускаться;</li><li>долго сидеть на корточках или стоять на коленях — лучше присядь на низкий стульчик;</li><li>поворотов корпуса на согнутой ноге, когда стопа стоит на месте, — разворачивайся всем телом, переступая;</li><li>прыжков и бега — пока колени болят;</li><li>глубоких выпадов и высоких ступенек;</li><li>лежать на больном боку.</li></ul></div>'+
+  '<div class="card teal"><p style="margin:0">«Беречься» не значит «нельзя никогда». Когда колени окрепнут, многое вернём постепенно — вместе с Антоном.</p></div>'; }
+function vRules(){ return '<button class="back" data-go="more">‹ Назад</button><h1>Как понять, что нагрузка правильная</h1><p>Во время упражнения оцени боль от 0 до 10 — как светофор:</p><div class="ill" style="background:var(--card);border:1px solid var(--line)">'+SVG.scale+'</div>'+
+  '<div class="card"><h3>Правило «наутро не хуже»</h3><p style="margin:0">Утром колено не болит сильнее и не опухло больше, чем вчера, — всё хорошо, продолжай. Стало хуже — в следующий раз меньше подходов или легче.</p></div>'+
+  '<div class="card"><h3>Каждый день понемногу</h3><p style="margin:0">15–20 минут каждый день лучше, чем час раз в неделю.</p></div>'+
+  '<div class="card"><h3>Если ноги отекли после салона</h3><ul class="clean"><li>Ноги вверх на 10 минут.</li><li>Холод 10–15 минут — через ткань, не на голую кожу.</li></ul></div>'+
+  '<div class="card"><h3>Бедро болит сбоку</h3><p style="margin:0">Не лежи на больном боку — ни во время упражнений, ни во сне. Упражнения на боку — только на здоровом.</p></div>'; }
+function vSalon(){ const it=[["mat","Коврик против усталости","У кресла — мягкий коврик (anti-fatiga). Снимает нагрузку с коленей за смену."],["shoe","Удобная обувь","С амортизацией и поддержкой стопы. Без каблука — и без совсем плоской подошвы."],["stool","Стул-седло","Часть работы — сидя: стрижка, окрашивание."],["clock","Каждый час — минутка","30 секунд переминайся и сделай 10 подъёмов на носки. Меняй опорную ногу, не стой «в одном бедре»."]];
+  return '<button class="back" data-go="more">‹ Назад</button><h1>На работе в салоне</h1><p class="muted">Это важно не меньше, чем упражнения: за смену колени держат весь день на ногах.</p>'+it.map(x=>'<div class="card" style="display:flex;gap:14px;align-items:center"><div style="flex:0 0 52px;width:52px">'+SVG[x[0]]+'</div><div><h3>'+x[1]+'</h3><p class="small" style="margin:0">'+x[2]+'</p></div></div>').join("")+
+  '<div class="card teal"><p style="margin:0">И мелочь на каждый день: пей воду и не терпи в туалет — даже в загруженный день.</p></div>'; }
+function vPhase2(){ return '<button class="back" data-go="more">‹ Назад</button><div class="kick">Потом · когда боль утихнет</div><h1>Фаза 2 — сила для работы на ногах</h1><div class="card mid"><p style="margin:0"><b>Переходим вместе с Антоном</b> — обычно через 2–4 недели, когда отёк и боль спали. Пока просто посмотри, что впереди.</p></div>'+
+  '<div class="card"><ul class="clean"><li>Велотренажёр 15–20 минут, сопротивление выше.</li><li>Приседание к стулу с гантелями у груди — только до стула.</li><li>Шаги в сторону с резинкой над коленями.</li><li>Подъём на низкую ступеньку (10–15 см).</li><li>Наклон с гантелями со спиной ровно.</li><li>Мостик на одной ноге.</li><li>Баланс на одной ноге.</li><li>Подъём на носки.</li></ul></div><p class="small muted">Нагрузку поднимаем, только если наутро не хуже.</p>'; }
+/* Будущие разделы. Данные — в S.papers / S.work (тот же localStorage), экраны — свои функции v…, маршруты more/… */
+function vWork(){ return '<button class="back" data-go="more">‹ Назад</button><div class="kick">Скоро</div><h1>Для работы в салоне</h1><div class="card teal"><p>Здесь позже появятся помощники для работы: запись клиентов, готовые ответы на частые вопросы, напоминания.</p><p style="margin:0">Есть идея, что было бы удобно? Напиши Антону.</p></div><button class="btn soft" data-act="send-work">Написать Антону идею</button>'; }
+function vPapers(){ return '<button class="back" data-go="more">‹ Назад</button><div class="kick">Скоро</div><h1>Мои бумаги и сроки</h1><div class="card teal"><p>Здесь будет спокойный список: что и когда продлевать — документы, страховка, дела салона, записи к врачам. Чтобы ничего не держать в голове.</p><p style="margin:0">Пришли Антону, какие документы и до какого числа, — он поможет наполнить.</p></div><div class="card"><h3>Как это будет устроено</h3><ul class="check"><li>Только название документа и дата окончания.</li><li>Номера документов сюда <b>не вписываем</b>.</li><li>Всё хранится только в этом телефоне.</li></ul></div>'; }
+function vCode(){ return '<button class="back" data-go="more">‹ Назад</button><h1>Обновление от Антона</h1><p>Когда Антон поправит комплекс, он пришлёт в Telegram ссылку или код. Ссылку — просто открой. Код — вставь сюда.</p><textarea id="code" placeholder="Вставь код от Антона"></textarea><div style="height:10px"></div><button class="btn" data-act="code">Применить</button>'+
+  (S.personal?'<div class="card teal"><p style="margin:0">Сейчас стоит: <b>'+esc(S.personal.ver||"личная настройка")+'</b> (принято '+short(S.personal.at)+').</p></div>':'<p class="small muted">Пока стоит базовый комплекс — им уже можно пользоваться.</p>'); }
+function vPrivacy(){ const n=Object.keys(S.days).length;
+  return '<button class="back" data-go="more">‹ Назад</button><h1>Мои записи и приватность</h1><div class="card teal"><ul class="check"><li>Записи хранятся только в этом телефоне.</li><li>Приложение ничего не отправляет само и работает без интернета.</li><li>Антону уходит только текст, который ты сама отправила в Telegram.</li></ul></div>'+
+  '<p>Сейчас в дневнике: <b>'+days(n)+'</b>.</p><button class="btn ghost" data-act="copy-all">Скопировать все записи текстом</button><button class="btn ghost" data-act="wipe" style="border-color:var(--hot);color:var(--hot)">Удалить мои записи</button><p class="small muted">Удаление — сразу и насовсем, только на этом телефоне.</p>'; }
+
+/* ---------- маршруты ---------- */
+function render(){
+  if(tryHashCode()){ /* код принят, идём дальше на «Сегодня» */ }
+  clearTimeout(breathT);
+  const r=(location.hash.replace(/^#\/?/,"")||"today").split("/"); let h, tab=r[0];
+  if(!S.hello){ h=vHello(); tab=""; }
+  else if(r[0]==="ex"){ h=vEx(r[1]); tab="today"; }
+  else if(r[0]==="check"){ h=vCheck(r[1]==="pm"?"pm":"am"); tab="today"; }
+  else if(r[0]==="preview"){ h=vPreview(r[1]==="week"?"week":"day"); tab=r[1]==="week"?"diary":"today"; }
+  else if(r[0]==="fb"){ h=vFb(r[1]); tab="today"; }
+  else if(r[0]==="after"){ h=vAfter(); tab="today"; }
+  else if(r[0]==="diary") h=vDiary();
+  else if(r[0]==="calm") h=r[1]==="breath"?vBreath():r[1]==="doctor"?vDoctor():vCalm();
+  else if(r[0]==="more") h=({can:vCan,rules:vRules,salon:vSalon,phase2:vPhase2,code:vCode,privacy:vPrivacy,work:vWork,papers:vPapers}[r[1]]||vMore)();
+  else { h=vToday(); tab="today"; }
+  const keep=r.join("/")===render.last; const y=window.scrollY;
+  app.innerHTML=h; render.last=r.join("/");
+  document.getElementById("nav").hidden=!S.hello;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===tab));
+  if(r[0]==="ex"){ const e=EX.find(x=>x.id===r[1]); if(e){ if(T.id!==e.id||!keep) timerInit(e); else timerDraw(); } } else { clearInterval(T.iv); T.id=null; }
+  window.scrollTo(0, keep?y:0);
+  if(toastLater){ toast(toastLater); toastLater=""; }
+}
+function setCheck(slot,f){ const d=day(); if(!d[slot]) d[slot]={}; f(d[slot]); d[slot].t=Date.now(); save(); render(); }
+
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
+  const b=ev.target.closest("[data-act]"); if(!b||b.tagName==="TEXTAREA") return; const a=b.dataset.act, v=b.dataset.v;
+  if(a==="hello"){ S.hello=Date.now(); save(); render(); }
+  else if(a==="toggle"||a==="done"){ const d=day(), id=b.dataset.id; if(d.done[id]) delete d.done[id]; else d.done[id]=true; S.best=Math.max(S.best||0,streak()); save();
+    if(d.done[id]) go("fb/"+id); else render(); }
+  else if(a==="fb-feel"||a==="fb-pain"||a==="fb-area"){ const d=day(), id=b.dataset.id; d.fb=d.fb||{}; const f=d.fb[id]=d.fb[id]||{};
+    if(a==="fb-feel"){ if(f.feel===v) delete f.feel; else f.feel=v; } else if(a==="fb-pain"){ if(f.pain===+v) delete f.pain; else f.pain=+v; } else { f.areas=f.areas||[]; const i=f.areas.indexOf(v); if(i>=0) f.areas.splice(i,1); else f.areas.push(v); }
+    save(); render(); }
+  else if(a==="mood"){ const d=day(); d.after=d.after||{}; d.after.mood=v; save(); render(); }
+  else if(a==="sense"){ const d=day(); d.after=d.after||{}; const l=d.after.sense=d.after.sense||[]; const i=l.indexOf(v); if(i>=0) l.splice(i,1); else l.push(v); save(); render(); }
+  else if(a==="send-ex"){ const e=EX.find(x=>x.id===b.dataset.id), hs=fbHistory(e.id).slice(-5).map(f=>[f.feel?FEEL_W[f.feel]:"",f.pain!=null?"боль "+f.pain:""].filter(Boolean).join(", ")).join(" → ");
+    sendToAnton("Антон, про упражнение «"+e.n+". "+e.title+"». Последние разы: "+hs+". Что с ним делать? "); }
+  else if(a==="send-work") sendToAnton("Антон, идея для раздела «Для работы»: ");
+  else if(a==="pain") setCheck(b.dataset.name,c=>{c.pain=+v;});
+  else if(a==="swell") setCheck(b.dataset.name,c=>{c.swell=+v;});
+  else if(a==="area") setCheck(b.dataset.name,c=>{ c.areas=c.areas||[]; const i=c.areas.indexOf(v); if(i>=0) c.areas.splice(i,1); else c.areas.push(v); });
+  else if(a==="theme"){ S.theme=v; save(); applyTheme(); render(); }
+  else if(a==="send-day") sendToAnton(msgDay(today()));
+  else if(a==="send-week") sendToAnton(msgWeek());
+  else if(a==="send-free") sendToAnton("Антон, привет. Хочу спросить про колени: ");
+  else if(a==="copy-day"||a==="copy-week"||a==="copy-all"){ const t=a==="copy-week"?msgWeek():a==="copy-day"?msgDay(today()):Object.keys(S.days).sort().map(msgDay).join("\n\n");
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast("Скопировано"),()=>toast("Не получилось скопировать")); else toast("Не получилось скопировать"); }
+  else if(a==="code"){ try{ S.personal=decodeCode(document.getElementById("code").value); save(); toastLater="Обновление от Антона принято ✓"; go("today"); }catch(e){ toast("Код не подошёл. Попроси Антона прислать ещё раз."); } }
+  else if(a==="wipe"){ if(confirm("Удалить все записи дневника на этом телефоне? Вернуть их будет нельзя.")){ S.days={}; save(); render(); toast("Записи удалены"); } }
+  else if(a==="breath"){ S.breaths=(S.breaths||0)+1; save(); breathStart(); }
+  else if(a==="t-start") timerRun(+b.dataset.sec,b.dataset.ph);
+  else if(a==="t-pause"){ clearInterval(T.iv); T.phase="idle"; timerDraw(); }
+  else if(a==="t-skip"){ clearInterval(T.iv); T.phase="idle"; T.left=T.e.mode.hold||0; timerDraw(); }
+  else if(a==="t-set"){ T.set++; const m=T.e.mode; if(T.set<m.sets&&m.rest) timerRun(m.rest,"rest"); else timerDraw(); }
+  else if(a==="t-reset"){ timerInit(T.e); }
+});
+document.addEventListener("input",ev=>{ if(ev.target.id==="note"){ day().note=ev.target.value.slice(0,500); save(); } });
+window.addEventListener("hashchange",render);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&render.day!==today()){ render.day=today(); render(); } });
+render.day=today();
+applyTheme(); render();
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
